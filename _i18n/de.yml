@@ -1000,7 +1000,7 @@ theme_selection:
 
 donate:
   title: Spenden Sie
-  info1: Dwengo wird offiziell als Wohltätigkeitsorganisation anerkannt. Mit einer Spende von mindestens 30 € erhalten Sie eine Steuerzertifikat von uns. Auf der Grundlage dieses Zertifikats erhalten Sie eine Steuersenkung von 45% des gezahlten Betrags.
+  info1: Dwengo wird offiziell als Wohltätigkeitsorganisation anerkannt. Mit einer Spende von mindestens 40 € erhalten Sie eine Steuerzertifikat von uns. Auf der Grundlage dieses Zertifikats erhalten Sie eine Steuersenkung von 30% des gezahlten Betrags.
   info2: "Sie können einen Betrag Ihrer Wahl in die Kontonummer überweisen:"
   account_nr: "BE74 0015 8122 6807"
   info3: "Geben Sie in der Ankündigung die folgenden Informationen an:"
@@ -1033,7 +1033,7 @@ shop:
       items:
         - "Die Dwenguino -Mikrocontroller -Plattform."
         - "Das soziale Roboter -Expansionsausschuss."
-        - "Een usb-a naar mini-usb kabel."
+        - "Ein USB-A-zu-Mini-USB-Kabel."
         - "Vier Servomotoren (2 x 180 Grad und 2 x kontinuierlich)."
         - "Zwei Entfernungssensoren."
         - "Ein Klangsensor."
