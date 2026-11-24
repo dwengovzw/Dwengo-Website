@@ -4,7 +4,7 @@ title: studiedag2027
 permalink: /studiedag/
 banner_image: ""
 logo_image: ""
-partner_images: ['/images/partners/ugent.svg', '/images/partners/dwengo.png']
+partner_images: ['/images/partners/ugent.svg', '/images/partners/dwengo.png', '/images/partners/istem.png']
 learning_paths: [""]
 ---
 
