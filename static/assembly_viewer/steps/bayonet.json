@@ -1,0 +1,313 @@
+{
+ "id": "bayonet",
+ "title": "Bajonetkoppeling",
+ "models": "models/bayonet/",
+ "up": [
+  0,
+  0,
+  1
+ ],
+ "fiche": null,
+ "hidden": [],
+ "catalog": [
+  {
+   "match": "halberd_flange",
+   "name": "Halberd-flens (pols)",
+   "cat": "green"
+  },
+  {
+   "match": "halberd_board_with_components",
+   "name": "Halberd-print",
+   "cat": "pcb"
+  },
+  {
+   "match": "bayonet_screw_connector_halberd_arm_connection",
+   "name": "Bajonet-schroefring armzijde",
+   "cat": "green"
+  },
+  {
+   "match": "bayonet_screw_connector_with_set_screw_bolt_head_holes",
+   "name": "Bajonet-schroefring met gaten voor boutkoppen",
+   "cat": "green"
+  },
+  {
+   "match": "bayonet_pin_connector_halberd_arm_connection",
+   "name": "Bajonet-pinconnector armzijde",
+   "cat": "green"
+  },
+  {
+   "match": "antenna_holder_for_bayonet",
+   "name": "Antennehouder",
+   "cat": "green"
+  },
+  {
+   "match": "hex_nut_style_1_gradeab_iso_iso_4032_m2",
+   "name": "M2-moer",
+   "cat": "metal"
+  },
+  {
+   "match": "hex_nut_style_1_gradeab_iso_iso_4032_m5",
+   "name": "M5-moer",
+   "cat": "metal"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m3_x_5",
+   "name": "M3 x 5-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "socket_button_head_screw_iso_iso_7380_m5_x_25",
+   "name": "M5 x 25-bolkopbout",
+   "cat": "metal"
+  },
+  {
+   "match": "hexagon_socket_set_screw",
+   "name": "Stelschroef (M5)",
+   "cat": "metal"
+  },
+  {
+   "match": "bayonet_screw_connector_with_set_screw_gripper_connection",
+   "name": "Halberd-connectieplaat",
+   "cat": "green"
+  },
+  {
+   "match": "ruthex_rx_m3",
+   "name": "M3-schroefdraadinzetstuk",
+   "cat": "insert",
+   "pre": true
+  },
+  {
+   "match": "ruthex_rx_m5",
+   "name": "M5-schroefdraadinzetstuk",
+   "cat": "insert",
+   "pre": true
+  },
+  {
+   "match": "m2_5_threaded_insert",
+   "name": "Schroefdraadinzetstuk (servo)",
+   "cat": "insert",
+   "pre": true
+  },
+  {
+   "match": "base_v5",
+   "name": "Vingerbasis",
+   "cat": "green"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m3_x_6",
+   "name": "M3 x 6-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "servo",
+   "name": "MG90s-servo",
+   "cat": "servo"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m2_x_",
+   "name": "M2 x 6-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m2_5",
+   "name": "M2,5 x 6-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "spur_gear_iso_iso_spur_gear_1m_10t",
+   "name": "Tandwiel (d10, Z1, m10)",
+   "cat": "purple"
+  },
+  {
+   "match": "spur_gear_iso_iso_spur_gear_1m_14t",
+   "name": "Klein tandwiel",
+   "cat": "pink"
+  },
+  {
+   "match": "spur_gear_large_d25",
+   "name": "Groot tandwiel",
+   "cat": "pink"
+  },
+  {
+   "match": "spacer_for_large_spur_gear",
+   "name": "Afstandhouder",
+   "cat": "pink"
+  },
+  {
+   "match": "geared_arm",
+   "name": "Stang met tandwiel",
+   "cat": "purple"
+  },
+  {
+   "match": "non_geared_link",
+   "name": "Stang zonder tandwiel",
+   "cat": "purple"
+  },
+  {
+   "match": "finger_link_v3",
+   "name": "Stang voor de vingerverbinding",
+   "cat": "purple"
+  },
+  {
+   "match": "ridgid_rotational_geared_arm_v2",
+   "name": "Rotatiearm lang",
+   "cat": "pink"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m4_x_20",
+   "name": "M3 x 4 x 18-pasbout",
+   "cat": "metal"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m4_x_25",
+   "name": "M3 x 4 x 20-pasbout",
+   "cat": "metal"
+  },
+  {
+   "match": "hex_nut",
+   "name": "M3-borgmoer",
+   "cat": "metal"
+  },
+  {
+   "match": "finger_v1_dovetail_connector",
+   "name": "Vingertop-zwaluwstaartverbinding",
+   "cat": "orange"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m5_x_8",
+   "name": "M5 x 8-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m5_x_12",
+   "name": "M5 x 10-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "finger_extension_v3",
+   "name": "Vingertop",
+   "cat": "orange"
+  },
+  {
+   "match": "finger_sensor_board",
+   "name": "Sensorprint (vingertopsensor)",
+   "cat": "pcb"
+  },
+  {
+   "match": "sensor_sleeve_v4_tpu_cover",
+   "name": "TPU-kapje",
+   "cat": "tpu"
+  },
+  {
+   "match": "sensor_sleeve_v4",
+   "name": "Sensorbehuizing v4",
+   "cat": "maroon"
+  }
+ ],
+ "legend": {
+  "green": "PLA groen – geprinte onderdelen"
+ },
+ "steps": [
+  {
+   "fiche": null,
+   "title": "Halberd-flens",
+   "text": "Neem de Halberd-flens (pols). Dit is het middenstuk van de bajonetkoppeling: de Halberd-print en de antennehouder komen erop, de schroefringen komen erboven en eronder.",
+   "add": [
+    "halberd_flange-1"
+   ]
+  },
+  {
+   "fiche": null,
+   "title": "Halberd-print",
+   "text": "Leg de Halberd-print in de flens. Zet ze vast met 5 M2 x 6-inbusbouten en 5 M2-moeren. Let op dat de USB-C-connector en de pinheaders in de uitsparingen van de flens vallen.",
+   "add": [
+    "halberd_board_with_components_step-1",
+    "socket_head_cap_screw_iso_iso_4762_m2_x_6_6n-1",
+    "socket_head_cap_screw_iso_iso_4762_m2_x_6_6n-2",
+    "socket_head_cap_screw_iso_iso_4762_m2_x_6_6n-3",
+    "socket_head_cap_screw_iso_iso_4762_m2_x_6_6n-4",
+    "socket_head_cap_screw_iso_iso_4762_m2_x_6_6n-5",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m2_w_c-1",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m2_w_c-2",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m2_w_c-3",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m2_w_c-4",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m2_w_c-5"
+   ]
+  },
+  {
+   "fiche": null,
+   "title": "Antennehouder",
+   "text": "Schuif de antennehouder tegen de zijkant van de flens en zet hem vast met 2 M3 x 5-inbusbouten.",
+   "add": [
+    "antenna_holder_for_bayonet_fr3-1",
+    "socket_head_cap_screw_iso_iso_4762_m3_x_5_5c-1",
+    "socket_head_cap_screw_iso_iso_4762_m3_x_5_5c-2"
+   ]
+  },
+  {
+   "fiche": null,
+   "title": "Schroefring armzijde",
+   "text": "Leg 4 M5-moeren in de zeshoekige uitsparingen van de bajonet-schroefring armzijde. Plaats de ring onder de flens.",
+   "add": [
+    "bayonet_screw_connector_halberd_arm_connection-1",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m5_w_c-1",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m5_w_c-2",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m5_w_c-3",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m5_w_c-4"
+   ]
+  },
+  {
+   "fiche": null,
+   "title": "Schroefring met gaten voor boutkoppen",
+   "text": "Plaats de schroefring met gaten voor boutkoppen bovenop de flens. Steek 4 M5 x 25-bolkopbouten door de ring en de flens en draai ze vast in de moeren onderaan.",
+   "add": [
+    "bayonet_screw_connector_with_set_screw_bolt_head_holes-1",
+    "socket_button_head_screw_iso_iso_7380_m5_x_25_25n-1",
+    "socket_button_head_screw_iso_iso_7380_m5_x_25_25n-2",
+    "socket_button_head_screw_iso_iso_7380_m5_x_25_25n-3",
+    "socket_button_head_screw_iso_iso_7380_m5_x_25_25n-4"
+   ]
+  },
+  {
+   "fiche": null,
+   "title": "Halberd-connectieplaat",
+   "text": "Draai de Halberd-connectieplaat (grijperzijde) in de bovenste schroefring. Hierop monteer je later de grijper. Zet de plaat vast met de stelschroef. De schroefdraadinzetstukken zitten al in de plaat.",
+   "add": [
+    "bayonet_screw_connector_with_set_screw_gripper_connection-1",
+    "hexagon_socket_set_screw_cone_point_jis_jis_b_1177_cone_poin-1",
+    "ruthex_rx_m3_5_7_stp-1",
+    "ruthex_rx_m3_5_7_stp-2",
+    "ruthex_rx_m3_5_7_stp-3",
+    "ruthex_rx_m3_5_7_stp-4",
+    "ruthex_rx_m3_5_7_stp-5",
+    "ruthex_rx_m3_5_7_stp-6",
+    "ruthex_rx_m3_5_7_stp-7",
+    "ruthex_rx_m3_5_7_stp-8",
+    "ruthex_rx_m3_5_7_stp-9",
+    "ruthex_rx_m3_5_7_stp-10",
+    "ruthex_rx_m3_5_7_stp-11",
+    "ruthex_rx_m3_5_7_stp-12",
+    "ruthex_rx_m3_5_7_stp-13",
+    "ruthex_rx_m3_5_7_stp-14",
+    "ruthex_rx_m3_5_7_stp-15",
+    "ruthex_rx_m3_5_7_stp-16",
+    "ruthex_rx_m3_5_7_stp-17",
+    "ruthex_rx_m3_5_7_stp-18",
+    "ruthex_rx_m3_5_7_stp-19",
+    "ruthex_rx_m3_5_7_stp-20",
+    "ruthex_rx_m3_5_7_stp-21",
+    "ruthex_rx_m3_5_7_stp-22",
+    "ruthex_rx_m3_5_7_stp-23",
+    "ruthex_rx_m3_5_7_stp-24"
+   ]
+  },
+  {
+   "fiche": null,
+   "title": "Pinconnector armzijde",
+   "text": "De bajonet-pinconnector zit op de robotarm. Duw de koppeling op de pinconnector en draai tot ze vastklikt. Zo kan je de grijper snel wisselen.",
+   "add": [
+    "bayonet_pin_connector_halberd_arm_connection-1"
+   ]
+  }
+ ]
+}

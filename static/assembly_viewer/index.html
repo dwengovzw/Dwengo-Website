@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grip-IT bouwinstructies</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Grip-IT <span>bouwinstructies</span></h1>
+    <nav class="gripper-select" id="gripperSelect" aria-label="Kies een grijper"></nav>
+  </header>
+
+  <main class="layout">
+    <section class="viewport" id="viewport" aria-label="3D-weergave van de grijper">
+      <div class="loading" id="loading">Modellen laden…</div>
+      <div class="tooltip" id="tooltip" hidden></div>
+      <div class="view-tools">
+        <button type="button" id="btnFocus" title="Camera richten op de nieuwe onderdelen">Richt op nieuw</button>
+        <button type="button" id="btnReset" title="Volledige grijper in beeld">Alles in beeld</button>
+      </div>
+      <p class="hint">Sleep om te draaien · scroll om te zoomen · rechtermuisknop om te verschuiven</p>
+    </section>
+
+    <aside class="panel" aria-live="polite">
+      <div class="step-head">
+        <div class="step-badge"><span id="stepNr">1</span><small>/ <span id="stepTotal">1</span></small></div>
+        <div>
+          <p class="fiche-ref" id="ficheRef"></p>
+          <h2 id="stepTitle"></h2>
+        </div>
+      </div>
+      <p class="step-text" id="stepText"></p>
+
+      <h3>Nieuw in deze stap</h3>
+      <ul class="parts" id="partsList"></ul>
+
+      <div class="nav">
+        <button type="button" id="btnPrev" disabled aria-label="Vorige stap">&#9664; Vorige</button>
+        <button type="button" id="btnNext" class="primary" disabled aria-label="Volgende stap">Volgende &#9654;</button>
+      </div>
+      <input type="range" id="stepSlider" min="1" max="1" value="1" aria-label="Stap kiezen">
+
+      <fieldset class="fingers">
+        <legend>Aantal vingers</legend>
+        <label><input type="radio" name="fingers" value="2" checked> 2 vingers (180°)</label>
+        <label><input type="radio" name="fingers" value="3"> 3 vingers (120°)</label>
+      </fieldset>
+
+      <div class="options">
+        <label><input type="checkbox" id="optGhost" checked> Vorige stappen vervagen</label>
+        <label><input type="checkbox" id="optAnim" checked> Nieuwe onderdelen laten invliegen</label>
+      </div>
+
+      <details class="legend">
+        <summary>Kleurlegende</summary>
+        <ul id="legend"></ul>
+      </details>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
