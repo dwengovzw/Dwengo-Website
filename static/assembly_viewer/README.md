@@ -3,7 +3,7 @@
 Interactieve, LEGO-achtige bouwhandleiding voor de Grip-IT-grijpers (Parallellogramgrijper en Rotatiegrijper) en de bajonetkoppeling.
 Leerlingen klikken stap voor stap door de montage. De onderdelen van de huidige stap vliegen in en lichten op. Eerdere stappen worden vervaagd weergegeven. Het model is vrij te draaien, te zoomen en te verschuiven.
 
-Pure HTML, CSS en JavaScript: geen build-stap, geen externe CDN. three.js 0.187 zit in `vendor/` (MIT, zie `vendor/THREE_LICENSE.txt`).
+Pure HTML, CSS en JavaScript: geen build-stap, geen externe CDN. three.js 0.187 zit in `lib/` (MIT, zie `lib/THREE_LICENSE.txt`).
 
 Publicatie-URL: https://dwengo.org/static/assembly_viewer/ (in de Dwengo-Website-repository: `static/assembly_viewer/`).
 
@@ -46,7 +46,7 @@ Voorbeeld: `https://dwengo.org/static/assembly_viewer/#linkage/7`. De hash wordt
 
 ```
 index.html, styles.css, app.js   viewer
-vendor/                          three.js (module + OrbitControls)
+lib/                             three.js (module + OrbitControls)
 steps/<id>.json                  stappen, teksten, onderdelencatalogus (GEGENEREERD)
 models/<id>/instances.json       per onderdeel: naam, geometrie, 4x4-matrix (kolomvolgorde)
 models/<id>/*.glb                één mesh per unieke geometrie (mm)
