@@ -1184,6 +1184,15 @@ bot:
   loading: "Chargement..."
   thinking: "En train de réfléchir..."
   info: "Ce chatbot vous permet de poser des questions sur le matériel pédagogique disponible sur le site de Dwengo. Le chatbot est expérimental et peut faire des erreurs."
+  role_label: "Je suis"
+  student: "Élève"
+  teacher: "Enseignant"
+  sources: "Sources"
+  error_unreachable: "Le chatbot n'est pas joignable pour le moment. Réessayez plus tard."
+  error_rate: "Vous posez trop de questions à la suite. Attendez un instant et réessayez."
+  error_interrupted: "La connexion a été interrompue. Veuillez réessayer."
+  feedback_good: "Bonne réponse"
+  feedback_bad: "Pas une bonne réponse"
 
 
 # Translations for the menu items

@@ -1152,6 +1152,15 @@ bot:
   loading: "Laden..."
   thinking: "Nachdenken..."
   info: "Dieser Chatbot gibt Ihnen die Möglichkeit, Fragen zu den Bildungsressourcen auf der Dwengo-Website zu stellen. Der Chatbot ist experimentell und kann Fehler enthalten."
+  role_label: "Ich bin"
+  student: "Schüler/in"
+  teacher: "Lehrkraft"
+  sources: "Quellen"
+  error_unreachable: "Der Chatbot ist gerade nicht erreichbar. Versuchen Sie es später erneut."
+  error_rate: "Sie stellen zu viele Fragen hintereinander. Warten Sie kurz und versuchen Sie es erneut."
+  error_interrupted: "Die Verbindung wurde unterbrochen. Bitte versuchen Sie es erneut."
+  feedback_good: "Gute Antwort"
+  feedback_bad: "Keine gute Antwort"
 
 # Translations for the menu items
 about: Über uns

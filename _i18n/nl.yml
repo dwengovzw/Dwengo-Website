@@ -1245,6 +1245,15 @@ bot:
   loading: "Even geduld..."
   thinking: "Aan het rekenen..."
   info: "Deze chatbot geeft je de mogelijkheid om vragen te stellen over lesmateriaal op de Dwengo website. De chatbot is experimenteel en kan fouten bevatten."
+  role_label: "Ik ben"
+  student: "Leerling"
+  teacher: "Leerkracht"
+  sources: "Bronnen"
+  error_unreachable: "De chatbot is nu niet bereikbaar. Probeer het later opnieuw."
+  error_rate: "Je stelt te veel vragen na elkaar. Wacht even en probeer opnieuw."
+  error_interrupted: "De verbinding werd onderbroken. Probeer het opnieuw."
+  feedback_good: "Goed antwoord"
+  feedback_bad: "Geen goed antwoord"
 
 # Translations for the menu items ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 about: Over
