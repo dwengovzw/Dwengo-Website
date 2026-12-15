@@ -7,14 +7,17 @@ permalink: /bot/
 <!-- Chat Widget -->
 <div id="dwengo-chat-widget">
   <div id="dwengo-chat-header">
-    <span class="dwengo-chat-spacer"></span>
+    <div id="dwengo-chat-role" role="group" aria-label="{{ site.translations[site.lang].bot.role_label }}">
+      <button type="button" data-role="student" class="active">{{ site.translations[site.lang].bot.student }}</button>
+      <button type="button" data-role="teacher">{{ site.translations[site.lang].bot.teacher }}</button>
+    </div>
     <span class="dwengo-chat-title">{{ site.translations[site.lang].bot.title }}</span>
     <button id="dwengo-chat-expand" aria-label="Expand chat" title="Expand">⤢</button>
   </div>
   <div id="dwengo-chat-info">{{ site.translations[site.lang].bot.info }}</div>
   <div id="dwengo-chat-messages"></div>
   <div id="dwengo-chat-input">
-  <textarea id="dwengo-chat-text" placeholder="{{ site.translations[site.lang].bot.placeholder }}"></textarea>
+  <textarea id="dwengo-chat-text" maxlength="2000" placeholder="{{ site.translations[site.lang].bot.placeholder }}"></textarea>
     <button id="dwengo-chat-send">{{ site.translations[site.lang].bot.send }}</button>
   </div>
 </div>
@@ -24,8 +27,10 @@ permalink: /bot/
   position: fixed;
   bottom: 20px;
   right: 20px;
-  width: 300px;
-  max-height: 400px;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  height: 480px;
+  max-height: calc(100vh - 40px);
   background: white;
   border: 1px solid #ccc;
   border-radius: 12px;
@@ -143,6 +148,47 @@ permalink: /bot/
 #dwengo-chat-messages pre code {
   white-space: pre-wrap; /* preserve newlines and allow wrapping */
 }
+#dwengo-chat-role {
+  display: flex;
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 6px;
+  overflow: hidden;
+}
+#dwengo-chat-role button {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+#dwengo-chat-role button.active { background: #fff; color: #4f8a1f; font-weight: bold; }
+#dwengo-chat-messages .bot > :first-child { margin-top: 0; }
+#dwengo-chat-messages .bot > :last-child { margin-bottom: 0; }
+#dwengo-chat-messages .bot.error { background: #fdecec; border-color: #f1bcbc; color: #8a1f1f; }
+#dwengo-chat-messages .bot.error::after { border-color: transparent #fdecec transparent transparent; }
+#dwengo-chat-messages a.dwengo-chat-cite { font-size: 0.8em; vertical-align: super; text-decoration: none; font-weight: bold; }
+#dwengo-chat-messages .dwengo-chat-sources {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(133,196,65,0.35);
+  font-size: 12.5px;
+}
+#dwengo-chat-messages .dwengo-chat-sources strong { display: block; margin-bottom: 2px; }
+#dwengo-chat-messages .dwengo-chat-sources a { display: block; margin: 2px 0; }
+#dwengo-chat-messages .dwengo-chat-sources small { color: #5b6770; }
+#dwengo-chat-messages .dwengo-chat-feedback { margin-top: 6px; display: flex; gap: 4px; }
+#dwengo-chat-messages .dwengo-chat-feedback button {
+  border: 1px solid #cfd6dc;
+  background: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 1px 7px;
+  font-size: 13px;
+}
+#dwengo-chat-messages .dwengo-chat-feedback button[disabled] { opacity: 0.45; cursor: default; }
+#dwengo-chat-messages .dwengo-chat-feedback button.chosen { opacity: 1; border-color: #87C544; background: #eef7e3; }
+#dwengo-chat-input button[disabled] { background: #b9d99a; cursor: default; }
 #dwengo-chat-input {
   display: flex;
   border-top: 1px solid #ccc;
@@ -196,487 +242,261 @@ permalink: /bot/
 body.dwengo-chat-no-scroll { overflow: hidden; }
 </style>
 
-<!-- Markdown parser -->
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<!-- Prettier standalone + plugins (for in-browser code formatting) -->
-<script src="https://unpkg.com/prettier@3.3.3/standalone.js"></script>
-<script src="https://unpkg.com/prettier@3.3.3/plugins/babel.js"></script>
-<script src="https://unpkg.com/prettier@3.3.3/plugins/estree.js"></script>
-<script src="https://unpkg.com/prettier@3.3.3/plugins/typescript.js"></script>
-<script src="https://unpkg.com/prettier@3.3.3/plugins/html.js"></script>
-<script src="https://unpkg.com/prettier@3.3.3/plugins/postcss.js"></script>
-<script src="https://unpkg.com/prettier@3.3.3/plugins/markdown.js"></script>
-<script src="https://unpkg.com/prettier@3.3.3/plugins/yaml.js"></script>
+<!-- Markdown parser and HTML sanitiser, pinned with integrity hashes -->
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"
+        integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"
+        integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous"></script>
 
 <script>
-const apiUrl = "https://kiks2.ilabt.imec.be/bot/v1/chat"; // adjust if hosted elsewhere
-const TYPE_DELAY_MS = 25; // artificial delay per chunk (ms) to simulate typing
-const LOADING_TEXT = "{{ site.translations[site.lang].bot.thinking }}"; // placeholder shown while waiting for first tokens
+(function () {
+  // Dwengo RAG bot v2 (github.com/tomneutens/dwengo_rag_bot). The API streams Server-Sent Events
+  // with JSON payloads: "sources", then "delta" (answer text), then "done" or "error".
+  const API = "https://kiks2.ilabt.imec.be/bot2";
+  const LANG = {{ site.lang | jsonify }};
+  const T = {
+    thinking: {{ site.translations[site.lang].bot.thinking | jsonify }},
+    sources: {{ site.translations[site.lang].bot.sources | jsonify }},
+    unreachable: {{ site.translations[site.lang].bot.error_unreachable | jsonify }},
+    tooMany: {{ site.translations[site.lang].bot.error_rate | jsonify }},
+    interrupted: {{ site.translations[site.lang].bot.error_interrupted | jsonify }},
+    good: {{ site.translations[site.lang].bot.feedback_good | jsonify }},
+    bad: {{ site.translations[site.lang].bot.feedback_bad | jsonify }}
+  };
 
-document.getElementById("dwengo-chat-send").addEventListener("click", sendMessage);
-const dwengoInput = document.getElementById("dwengo-chat-text");
-dwengoInput.addEventListener("keydown", function(e) {
-  // Enter sends; Shift+Enter inserts newline
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    sendMessage();
-  }
-});
-dwengoInput.addEventListener("input", function() {
-  autoResize(this);
-});
-// Initialize height on load
-autoResize(dwengoInput);
-
-function autoResize(el) {
-  const MAX_HEIGHT = 140;
-  el.style.height = "auto";
-  const newH = Math.min(el.scrollHeight, MAX_HEIGHT);
-  el.style.height = newH + "px";
-  el.style.overflowY = el.scrollHeight > MAX_HEIGHT ? "auto" : "hidden";
-}
-
-// Expand/Collapse logic
-const widget = document.getElementById('dwengo-chat-widget');
-const expandBtn = document.getElementById('dwengo-chat-expand');
-// Create overlay dynamically so it sits after body
-const overlay = document.createElement('div');
-overlay.id = 'dwengo-chat-overlay';
-document.body.appendChild(overlay);
-
-function isExpanded() { return widget.classList.contains('expanded'); }
-function expandChat() {
-  widget.classList.add('expanded');
-  overlay.classList.add('visible');
-  document.body.classList.add('dwengo-chat-no-scroll');
-  expandBtn.textContent = '⤡';
-  expandBtn.title = 'Close';
-  expandBtn.setAttribute('aria-label', 'Close chat');
-  // Keep focus on input for quick typing
-  dwengoInput.focus();
-}
-function collapseChat() {
-  widget.classList.remove('expanded');
-  overlay.classList.remove('visible');
-  document.body.classList.remove('dwengo-chat-no-scroll');
-  expandBtn.textContent = '⤢';
-  expandBtn.title = 'Expand';
-  expandBtn.setAttribute('aria-label', 'Expand chat');
-}
-expandBtn.addEventListener('click', () => {
-  isExpanded() ? collapseChat() : expandChat();
-});
-overlay.addEventListener('click', collapseChat);
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && isExpanded()) collapseChat();
-});
-
-async function sendMessage() {
+  const widget = document.getElementById("dwengo-chat-widget");
+  const messagesDiv = document.getElementById("dwengo-chat-messages");
   const input = document.getElementById("dwengo-chat-text");
-  const message = input.value.trim();
-  if (!message) return;
+  const sendBtn = document.getElementById("dwengo-chat-send");
+  const expandBtn = document.getElementById("dwengo-chat-expand");
+  const roleButtons = document.querySelectorAll("#dwengo-chat-role button");
 
-  appendMessage("user", message);
-  input.value = "";
-  // Reset input back to single line
-  input.style.height = "38px";
-  input.style.overflowY = "hidden";
+  const history = [];   // [{role, content}], sent with every request so follow-up questions work
+  let role = "student";
+  let busy = false;
 
-  // Create a placeholder for streaming response
-  const botMsgElem = appendMessage("bot", LOADING_TEXT);
-  botMsgElem.classList.add("loading");
+  // ---- role toggle (remembered in this browser)
+  function setRole(value) {
+    role = value === "teacher" ? "teacher" : "student";
+    roleButtons.forEach((b) => b.classList.toggle("active", b.dataset.role === role));
+    try { localStorage.setItem("dwengo-chat-role", role); } catch (_) {}
+  }
+  try { setRole(localStorage.getItem("dwengo-chat-role")); } catch (_) {}
+  roleButtons.forEach((b) => b.addEventListener("click", () => setRole(b.dataset.role)));
 
-  // Simple per-message typing queue to control render speed
-  let started = false; // becomes true when first token arrives
-  const queue = [];
-  let typing = false;
-  let renderTimer = null;
-  let rawBotText = ""; // accumulate raw text for markdown rendering
+  // ---- input
+  sendBtn.addEventListener("click", sendMessage);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }   // Shift+Enter: newline
+  });
+  input.addEventListener("input", () => autoResize(input));
+  autoResize(input);
 
-  function renderCurrent() {
-    try {
-      if (window.marked && typeof marked.parse === 'function') {
-        if (marked.setOptions) {
-          marked.setOptions({ gfm: true, breaks: true, mangle: false, headerIds: false });
-        }
-        // Debug logging: raw and processed content
-        let sanitized = sanitizeMarkdown(rawBotText);
-        // Filter out llm tags
-        sanitized = cleanBotText(sanitized);
-        // Ensure sources after "Bronnen:" render as HTML, not code
-        sanitized = ensureSourcesHtml(sanitized);
-        // Protect MathJax content so marked doesn't strip backslashes or alter delimiters
-        const protectedObj = protectMath(sanitized);
-        let processedHtml = marked.parse(protectedObj.text);
-        processedHtml = restoreMath(processedHtml, protectedObj.map);
-        botMsgElem.innerHTML = processedHtml;
-      } else {
-        botMsgElem.textContent = rawBotText;
-      }
-    } catch (_) {
-      botMsgElem.textContent = rawBotText;
-    }
-  // Auto-format code in supported languages (Prettier), then highlight and typeset
-    formatCodeBlocks(botMsgElem);
-    highlightCode(botMsgElem);
-    typesetMath(botMsgElem);
-    
+  function autoResize(el) {
+    const MAX_HEIGHT = 140;
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, MAX_HEIGHT) + "px";
+    el.style.overflowY = el.scrollHeight > MAX_HEIGHT ? "auto" : "hidden";
   }
 
-  function scheduleRenderDebounced() {
-    clearTimeout(renderTimer);
-    renderTimer = setTimeout(renderCurrent, 200);
+  // ---- expand / collapse
+  const overlay = document.createElement("div");
+  overlay.id = "dwengo-chat-overlay";
+  document.body.appendChild(overlay);
+  const isExpanded = () => widget.classList.contains("expanded");
+  function setExpanded(on) {
+    widget.classList.toggle("expanded", on);
+    overlay.classList.toggle("visible", on);
+    document.body.classList.toggle("dwengo-chat-no-scroll", on);
+    expandBtn.textContent = on ? "⤡" : "⤢";
+    expandBtn.title = on ? "Close" : "Expand";
+    expandBtn.setAttribute("aria-label", on ? "Close chat" : "Expand chat");
+    if (on) input.focus();
   }
+  expandBtn.addEventListener("click", () => setExpanded(!isExpanded()));
+  overlay.addEventListener("click", () => setExpanded(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isExpanded()) setExpanded(false); });
 
-  function enqueue(token) {
-    if (!token) return;
-    if (!started) {
-      // First token: clear placeholder and switch to normal style
-      botMsgElem.textContent = "";
-      botMsgElem.classList.remove("loading");
-      started = true;
-    }
-
-    queue.push(token);
-    if (!typing) processQueue();
-  }
-
-  async function processQueue() {
-    typing = true;
-    while (queue.length) {
-      const chunk = queue.shift();
-      // Add a small delay so it looks like the text is being written
-      await new Promise(res => setTimeout(res, TYPE_DELAY_MS));
-      
-      rawBotText += chunk;
-      renderCurrent();
-      scrollMessages();
-      scheduleRenderDebounced();
-    }
-    typing = false;
-  }
-
-  try {
-    const response = await fetch(apiUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "text/event-stream",
-        "DWENGO-API-KEY": "MBIyVRAQ2cwkeYmyMtlEgZqcuqefB1wgQXftC8G06DWrunbrFILK6thzqgGw6AEXyg5loNG7yTeR4EjrTgB19K4ewuBaDlLFJWoGnLVGiHmLpTfTiSusHeqQWiCGi9DE" // adjust if required
-      },
-      body: JSON.stringify({ query: message, stream: true })
-    });
-
-    if (!response.ok || !response.body) {
-      botMsgElem.textContent = "Error connecting to server.";
-      botMsgElem.classList.remove("loading");
-      return;
-    }
-
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = "";
-
-    while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-
-        let parts = buffer.split("data: ");        
-
-
-        // Remove two \n characters from the end of each line
-        parts = parts.map(part => part.replace(/\n\n$/, ""));
-
-        // Remove all parts with empty string
-        parts = parts.filter(part => part !== "");
-
-        // apply cleanBotText to each part
-        parts = parts.map(part => cleanBotText(part));
-
-        // Enqueue each part
-        for (const part of parts){
-            enqueue(part);
-        }
-  }
-
-  // Ensure final render/typeset when stream completes
-  renderCurrent();
-
-    // If stream ended but no content arrived, replace placeholder with message
-    if (!started) {
-      botMsgElem.textContent = "No response from server.";
-      botMsgElem.classList.remove("loading");
-    }
-  } catch (err) {
-    botMsgElem.textContent = "Error fetching response.";
-    botMsgElem.classList.remove("loading");
-    console.error(err);
-  }
-}
-
-function cleanBotText(text) {
-  try {
-    let t = String(text);
-    // Remove tags like <|response|>, <|/response|>, </|response|>, with optional spaces
-    t = t.replace(/<\|\s*\/?\s*(?:user|system|assistant|response|bot|model|tool|ns)\s*\|>/gi, "");
-    t = t.replace(/<\/(?:\|)\s*(?:user|system|assistant|response|bot|model|tool|ns)\s*\|>/gi, "");
-    // Remove simple angle tags like <assistant>, </assistant>
-    t = t.replace(/<\s*\/?\s*(?:user|system|assistant|response|bot|model|tool|ns)\s*>/gi, "");
-    // Remove OpenAI style markers and special tokens
-    t = t.replace(/<\/?im_(?:start|end)>/gi, "");
-    t = t.replace(/<\|endoftext\|>/gi, "");
-    t = t.replace(/\[\/?INST\]/g, "");
-    // Collapse any leftover multiple spaces created by removals near punctuation
-    t = t.replace(/\s{2,}/g, ' ');
-    return t;
-  } catch (_) {
-    return text;
-  }
-}
-
-function appendMessage(sender, text, isHtml = false) {
-  const messagesDiv = document.getElementById("dwengo-chat-messages");
-  const msg = document.createElement("div");
-  msg.className = sender;
-  
-  if (isHtml) {
-    msg.innerHTML = text;
-  } else {
+  // ---- rendering
+  function appendMessage(sender, text) {
+    const msg = document.createElement("div");
+    msg.className = sender;
     msg.textContent = text;
+    messagesDiv.appendChild(msg);
+    scrollMessages();
+    return msg;
   }
+  function scrollMessages() { messagesDiv.scrollTop = messagesDiv.scrollHeight; }
 
-  messagesDiv.appendChild(msg);
-  scrollMessages();
-  return msg; // return the element so we can update it while streaming
-}
-
-function scrollMessages() {
-  const messagesDiv = document.getElementById("dwengo-chat-messages");
-  messagesDiv.scrollTop = messagesDiv.scrollHeight;
-}
-
-// Normalize code fences like ```python<no-newline> to ```python\n
-function sanitizeMarkdown(raw) {
-  try {
-    const langs = [
-      'python','py','javascript','js','typescript','ts','java','c','cpp','c\\+\\+','csharp','c#','cs','go','rust','rs',
-      'bash','sh','shell','zsh','powershell','ps1','html','xml','css','json','yaml','yml','markdown','md','sql','swift',
-      'kotlin','r','julia','php','ruby','rb','matlab','octave','scala','dart','haskell','hs','lua','perl','pl',
-      'objective-c','objc','ocaml','elixir','erlang','solidity','proto','protobuf','dockerfile','makefile','gradle',
-      'groovy','ini','toml','tex','latex','vhdl','verilog'
-    ];
-    const pattern = new RegExp("```[ \t]*(" + langs.join('|') + ")\\b(?![ \t]*\\n)", 'gi');
-    // Insert a newline after the language if one is not present
-    raw = raw.replace(pattern, (m, lang) => {
-      return '```' + String(lang).toLowerCase() + '\n';
-    });
-    // --- Normalize fence placement ---
-    // 1. Ensure opening fences start on their own line.
-    const langAlt = langs.join('|');
-    const openingFenceInline = new RegExp('([^\n])(```[ \t]*(?:' + langAlt + ')\b)', 'gi');
-    raw = raw.replace(openingFenceInline, (m, pre, fence) => pre + '\n' + fence);
-    // 2. Ensure a blank line (at least newline) before opening fence if previous line has text and no blank line.
-    raw = raw.replace(/(^|\n)([^\n\r]+)\n(```[ \t]*(?:' + langAlt + ')\b)/gi, (m, start, prevLine, fence) => {
-      return start + prevLine + '\n' + fence; // already newline between, keep
-    });
-    // 3. Ensure closing fences are on their own line: insert newline before if preceding char not newline and pattern is closing fence (no lang).
-    raw = raw.replace(/([^\n])```(\s*\n|$)/g, (m, pre, tail) => pre + '\n```' + tail);
-    // 4. Ensure newline after closing fence when next char is not newline/end and not a letter (to avoid opening fences).
-    raw = raw.replace(/```(?![a-zA-Z`])(?!\n|$)/g, '```\n');
-    // 5. If the content ends with a closing fence without newline, append newline.
-    if (/(^|\n)```[ \t]*$/.test(raw)) raw += '\n';
-    // 6. Collapse any accidental triple newlines around fences to double at most.
-    raw = raw.replace(/\n{3,}/g, '\n\n');
-        return raw;
-    } catch (_) {
-        return raw;
-    }
-}
-
-// Prevent marked from altering MathJax delimiters/content by using placeholders
-function ensureSourcesHtml(text) {
-  try {
-    // Normalize different possible variants of the heading (with or without colon and spacing)
-    const markerRe = /(\n|^)Bronnen:\s*(\n|$)/i;
-    if (!markerRe.test(text)) return text;
-
-    // 1) If we're inside an unclosed fenced code block before Bronnen:, close it
-    // Count ``` occurrences before the marker; if odd, insert a closing fence right before the marker.
-    const idx = text.search(markerRe);
-    const before = text.slice(0, idx);
-    const fenceCount = (before.match(/```/g) || []).length;
-    let adjusted = text;
-    if (fenceCount % 2 === 1) {
-      // insert a newline + closing fence before the marker
-      adjusted = before + (before.endsWith('\n') ? '' : '\n') + '```\n' + text.slice(idx);
-    }
-
-    // 2) Strip any leading/backtick fences immediately after the Bronnen line to avoid rendering as code
-    adjusted = adjusted.replace(/(\n|^)Bronnen:\s*(?:\n```[a-zA-Z0-9-]*\s*\n)?/i, (m) => {
-      // Keep only the line 'Bronnen:' followed by a newline
-      return (m.startsWith('\n') ? '\n' : '') + 'Bronnen:\n';
-    });
-
-    // 3) If the sources block ends with a closing fence right before the end, remove that fence
-    // We look for a trailing fence after Bronnen: until next top-level heading or end of text.
-    const sourcesRe = /(\n|^)Bronnen:\n[\s\S]*$/i;
-    adjusted = adjusted.replace(sourcesRe, (block) => {
-      // Remove a trailing standalone ``` at end of block
-      return block.replace(/\n```\s*$/g, '\n');
-    });
-
-    return adjusted;
-  } catch (_) {
-    return text;
-  }
-}
-
-// Prevent marked from altering MathJax delimiters/content by using placeholders
-function protectMath(text) {
-  try {
+  // Keep MathJax delimiters away from the Markdown parser.
+  function protectMath(text) {
     const map = [];
-    let idx = 0;
-    const patterns = [
-      /\\\[[\s\S]*?\\\]/g,   // \[ ... \]
-      /\\\([\s\S]*?\\\)/g,   // \( ... \)
-      /\$\$[\s\S]*?\$\$/g      // $$ ... $$ (block)
-      // Note: we intentionally skip inline $...$ to avoid false positives
-    ];
-    let out = text;
-    patterns.forEach((re) => {
-      out = out.replace(re, (m) => {
-        const ph = `%%MATH_${idx}%%`;
-        map.push({ placeholder: ph, original: m });
-        idx += 1;
-        return ph;
-      });
+    const out = text.replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$\$[\s\S]*?\$\$/g, (m) => {
+      map.push(m);
+      return "%%MATH_" + (map.length - 1) + "%%";
     });
     return { text: out, map };
-  } catch (_) {
-    return { text, map: [] };
   }
-}
-
-function restoreMath(html, map) {
-  try {
-    let out = html;
-    for (const { placeholder, original } of map) {
-      const safe = escapeHtml(original);
-      out = out.split(placeholder).join(safe);
-    }
-    return out;
-  } catch (_) {
-    return html;
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
-}
 
-function escapeHtml(s) {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-// MathJax typesetting helper (supports v2 and v3)
-function typesetMath(el, retries = 5) {
-  try {
-    if (window.MathJax) {
-      // v3 preferred
-      if (typeof MathJax.typesetPromise === 'function') {
-        return MathJax.typesetPromise([el]).catch(() => {});
-      }
-      // v2 fallback
-      if (MathJax.Hub && typeof MathJax.Hub.Queue === 'function') {
-        MathJax.Hub.Queue(["Typeset", MathJax.Hub, el]);
-        return;
-      }
-    }
-  } catch (_) {}
-  if (retries > 0) {
-    setTimeout(() => typesetMath(el, retries - 1), 400);
-  }
-}
-
-// Prism highlighting helper
-function highlightCode(el) {
-  try {
-    if (window.Prism) {
-      if (typeof Prism.highlightAllUnder === 'function') {
-        Prism.highlightAllUnder(el);
-        return;
-      }
-      if (typeof Prism.highlightElement === 'function') {
-        const nodes = el.querySelectorAll('pre code, code[class*="language-"]');
-        nodes.forEach(n => Prism.highlightElement(n));
-      }
-    }
-  } catch (_) {}
-}
-
-// Prettier formatting helper (best-effort; skips unsupported languages)
-function formatCodeBlocks(el) {
-  try {
-    if (!window.prettier || !window.prettierPlugins) return;
-    const codeNodes = el.querySelectorAll('pre code');
-    codeNodes.forEach((node) => {
-      const cls = node.className || '';
-      const langMatch = cls.match(/language-([a-z0-9+#-]+)/i);
-      const lang = langMatch ? langMatch[1].toLowerCase() : '';
-      let parser = null;
-      switch (lang) {
-        case 'js':
-        case 'jsx':
-        case 'javascript':
-          parser = 'babel';
-          break;
-        case 'ts':
-        case 'tsx':
-        case 'typescript':
-          parser = 'typescript';
-          break;
-        case 'json':
-          parser = 'json';
-          break;
-        case 'html':
-        case 'xml':
-          parser = 'html';
-          break;
-        case 'css':
-        case 'scss':
-        case 'less':
-          parser = 'css';
-          break;
-        case 'md':
-        case 'markdown':
-          parser = 'markdown';
-          break;
-        case 'yaml':
-        case 'yml':
-          parser = 'yaml';
-          break;
-        default:
-          parser = null; // unsupported (e.g., python, java, etc.)
-      }
-      if (!parser) return;
-      const src = node.textContent;
-      try {
-        const formatted = prettier.format(src, {
-          parser,
-          plugins: prettierPlugins,
-          tabWidth: 2,
-          useTabs: false,
-          semi: true,
-          singleQuote: false,
-          trailingComma: 'es5',
-        });
-        if (formatted && formatted !== src) {
-          node.textContent = formatted;
-        }
-      } catch (_) {
-        // ignore formatting errors
-      }
+  // Markdown -> sanitised HTML, then [n] becomes a link to source n.
+  function render(el, markdown, sources) {
+    if (!window.marked || !window.DOMPurify) { el.textContent = markdown; return; }
+    const math = protectMath(markdown);
+    let html = marked.parse(math.text, { gfm: true, breaks: true });
+    html = DOMPurify.sanitize(html, {
+      FORBID_TAGS: ["style", "form", "input", "img", "iframe"], FORBID_ATTR: ["style"]
     });
-  } catch (_) {}
-}
+    html = html.replace(/%%MATH_(\d+)%%/g, (m, i) => escapeHtml(math.map[Number(i)]));
+    el.innerHTML = html;
+    el.querySelectorAll("a").forEach((a) => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
+
+    const byNumber = new Map(sources.map((s) => [String(s.n), s]));
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => n.parentElement.closest("pre, code, a") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const parts = node.nodeValue.split(/\[(\d{1,2})\]/);
+      if (parts.length === 1) continue;
+      const frag = document.createDocumentFragment();
+      parts.forEach((part, i) => {
+        if (i % 2 === 0) { frag.append(part); return; }
+        const source = byNumber.get(part);
+        if (!source || !source.url) { frag.append("[" + part + "]"); return; }
+        const a = document.createElement("a");
+        a.className = "dwengo-chat-cite";
+        a.href = source.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.title = source.title; a.textContent = "[" + part + "]";
+        frag.append(a);
+      });
+      node.replaceWith(frag);
+    }
+  }
+
+  // Highlighting and math typesetting use what the site layout already loads, if present.
+  function decorate(el) {
+    try { if (window.Prism && Prism.highlightAllUnder) Prism.highlightAllUnder(el); } catch (_) {}
+    try {
+      if (window.MathJax && typeof MathJax.typesetPromise === "function") MathJax.typesetPromise([el]).catch(() => {});
+      else if (window.MathJax && MathJax.Hub) MathJax.Hub.Queue(["Typeset", MathJax.Hub, el]);
+    } catch (_) {}
+  }
+
+  function showSources(el, sources, cited) {
+    const used = sources.filter((s) => cited.includes(s.n) && s.url);
+    if (!used.length) return;
+    const box = document.createElement("div");
+    box.className = "dwengo-chat-sources";
+    const label = document.createElement("strong");
+    label.textContent = T.sources;
+    box.appendChild(label);
+    for (const s of used) {
+      const a = document.createElement("a");
+      a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = "[" + s.n + "] " + s.title;
+      if (s.path_title && s.path_title !== s.title) {
+        const small = document.createElement("small");
+        small.textContent = " · " + s.path_title;
+        a.appendChild(small);
+      }
+      box.appendChild(a);
+    }
+    el.appendChild(box);
+  }
+
+  function showFeedback(el, interactionId) {
+    const box = document.createElement("div");
+    box.className = "dwengo-chat-feedback";
+    for (const [label, rating, title] of [["👍", 1, T.good], ["👎", -1, T.bad]]) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = label; b.title = title; b.setAttribute("aria-label", title);
+      b.addEventListener("click", () => {
+        box.querySelectorAll("button").forEach((x) => { x.disabled = true; });
+        b.classList.add("chosen");
+        fetch(API + "/v1/feedback", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ interaction_id: interactionId, rating })
+        }).catch(() => {});
+      });
+      box.appendChild(b);
+    }
+    el.appendChild(box);
+  }
+
+  // ---- one question
+  async function sendMessage() {
+    const question = input.value.trim();
+    if (!question || busy) return;
+    busy = true; sendBtn.disabled = true;
+    input.value = ""; autoResize(input);
+
+    appendMessage("user", question);
+    history.push({ role: "user", content: question });
+    const el = appendMessage("bot", T.thinking);
+    el.classList.add("loading");
+
+    let answer = "", sources = [], pending = false, failed = null, done = null;
+    const paint = () => {
+      pending = false;
+      el.classList.remove("loading");
+      render(el, answer, sources);
+      scrollMessages();
+    };
+
+    try {
+      const response = await fetch(API + "/v1/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
+        body: JSON.stringify({ messages: history.slice(-12), role, language: LANG, stream: true })
+      });
+      if (response.status === 429) throw new Error(T.tooMany);
+      if (!response.ok || !response.body) throw new Error(T.unreachable);
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      for (;;) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        buffer += decoder.decode(chunk.value, { stream: true });
+        let end;
+        while ((end = buffer.indexOf("\n\n")) >= 0) {
+          const frame = buffer.slice(0, end);
+          buffer = buffer.slice(end + 2);
+          const data = frame.split("\n").find((line) => line.startsWith("data: "));
+          if (!data) continue;
+          const event = JSON.parse(data.slice(6));
+          if (event.type === "sources") sources = event.sources;
+          else if (event.type === "delta") {
+            answer += event.text;
+            if (!pending) { pending = true; requestAnimationFrame(paint); }
+          }
+          else if (event.type === "done") done = event;
+          else if (event.type === "error") failed = event.message;
+        }
+      }
+      if (failed) throw new Error(failed);
+      if (!done) throw new Error(T.interrupted);
+      el.classList.remove("loading");
+      render(el, answer, sources);
+      decorate(el);
+      showSources(el, sources, done.cited || []);
+      showFeedback(el, done.interaction_id);
+      history.push({ role: "assistant", content: answer });
+    } catch (err) {
+      history.pop();   // the question got no answer; do not resend it as history
+      el.className = "bot error";
+      el.textContent = err instanceof TypeError ? T.unreachable : err.message;
+      console.error(err);
+    } finally {
+      busy = false; sendBtn.disabled = false;
+      scrollMessages();
+      input.focus();
+    }
+  }
+})();
 </script>

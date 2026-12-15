@@ -1160,6 +1160,15 @@ bot:
   loading: "Loading..."
   thinking: "Thinking..."
   info: "This chatbot allows you to ask questions about the educational materials available on the Dwengo website. The chatbot is experimental and may make mistakes."
+  role_label: "I am a"
+  student: "Student"
+  teacher: "Teacher"
+  sources: "Sources"
+  error_unreachable: "The chatbot cannot be reached right now. Please try again later."
+  error_rate: "You are asking too many questions in a row. Wait a moment and try again."
+  error_interrupted: "The connection was interrupted. Please try again."
+  feedback_good: "Good answer"
+  feedback_bad: "Not a good answer"
 
 # Translations for the menu items
 about: About
