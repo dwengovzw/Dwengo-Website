@@ -1,0 +1,372 @@
+{
+ "id": "linkage",
+ "title": "Parallellogramgrijper",
+ "models": "models/linkage/",
+ "up": [
+  0,
+  0,
+  1
+ ],
+ "fiche": "Fiche 'Parallellogramgrijper' (video-stappen 1 tot 3)",
+ "hidden": [
+  "socket_head_cap_screw_iso_iso_4762_m2_5_x_5_5n-1",
+  "base_v5-1",
+  "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-1",
+  "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-2",
+  "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-3",
+  "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-4",
+  "m2_5_threaded_insert_step-1",
+  "m2_5_threaded_insert_step-2",
+  "servo-1",
+  "socket_head_cap_screw_iso_iso_4762_m2_x_6_6c-2",
+  "socket_head_cap_screw_iso_iso_4762_m2_x_6_6c-3",
+  "spur_gear_iso_iso_spur_gear_1m_10t_20pa_5fw_s10a75h50l4_0n-1",
+  "socket_head_cap_screw_iso_iso_4762_m2_5_x_5_5c-2",
+  "geared_arm_iso_spur_gear_1m_16t_20pa_3fw_s16a75h50l3_0n-2",
+  "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-7",
+  "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-7",
+  "non_geared_link-2",
+  "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-5",
+  "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-5",
+  "finger_link_v3-2",
+  "ruthex_rx_m5x9_5_step-1",
+  "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-8",
+  "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-8",
+  "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-6",
+  "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-6",
+  "finger_v1_dovetail_connector-2",
+  "socket_head_cap_screw_iso_iso_4762_m5_x_8_8c-2",
+  "finger_extension_v3-2",
+  "finger_sensor_board_step-2",
+  "sensor_sleeve_v4-2",
+  "sensor_sleeve_v4_tpu_cover-2"
+ ],
+ "finger": {
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "center": [
+   16.35,
+   39.53,
+   0
+  ],
+  "ids": [
+   "base_v5-2",
+   "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-5",
+   "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-6",
+   "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-7",
+   "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-8",
+   "m2_5_threaded_insert_step-3",
+   "m2_5_threaded_insert_step-4",
+   "servo-2",
+   "socket_head_cap_screw_iso_iso_4762_m2_x_6_6c-1",
+   "socket_head_cap_screw_iso_iso_4762_m2_x_6_6c-4",
+   "spur_gear_iso_iso_spur_gear_1m_10t_20pa_5fw_s10a75h50l4_0n-2",
+   "socket_head_cap_screw_iso_iso_4762_m2_5_x_5_5c-1",
+   "geared_arm_iso_spur_gear_1m_16t_20pa_3fw_s16a75h50l3_0n-1",
+   "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-2",
+   "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-3",
+   "non_geared_link-1",
+   "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-4",
+   "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-4",
+   "finger_link_v3-1",
+   "ruthex_rx_m5x9_5_step-2",
+   "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-3",
+   "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-2",
+   "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-1",
+   "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-1",
+   "finger_v1_dovetail_connector-1",
+   "socket_head_cap_screw_iso_iso_4762_m5_x_8_8c-1",
+   "finger_extension_v3-1",
+   "finger_sensor_board_step-1",
+   "sensor_sleeve_v4-1",
+   "sensor_sleeve_v4_tpu_cover-1"
+  ]
+ },
+ "catalog": [
+  {
+   "match": "bayonet_screw_connector_with_set_screw_gripper_connection",
+   "name": "Halberd-connectieplaat",
+   "cat": "green"
+  },
+  {
+   "match": "ruthex_rx_m3",
+   "name": "M3-schroefdraadinzetstuk",
+   "cat": "insert",
+   "pre": true
+  },
+  {
+   "match": "ruthex_rx_m5",
+   "name": "M5-schroefdraadinzetstuk",
+   "cat": "insert",
+   "pre": true
+  },
+  {
+   "match": "m2_5_threaded_insert",
+   "name": "Schroefdraadinzetstuk (servo)",
+   "cat": "insert",
+   "pre": true
+  },
+  {
+   "match": "base_v5",
+   "name": "Vingerbasis",
+   "cat": "green"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m3_x_6",
+   "name": "M3 x 6-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "servo",
+   "name": "MG90s-servo",
+   "cat": "servo"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m2_x_",
+   "name": "M2 x 6-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m2_5",
+   "name": "M2,5 x 6-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "spur_gear_iso_iso_spur_gear_1m_10t",
+   "name": "Tandwiel (d10, Z1, m10)",
+   "cat": "purple"
+  },
+  {
+   "match": "spur_gear_iso_iso_spur_gear_1m_14t",
+   "name": "Klein tandwiel",
+   "cat": "pink"
+  },
+  {
+   "match": "spur_gear_large_d25",
+   "name": "Groot tandwiel",
+   "cat": "pink"
+  },
+  {
+   "match": "spacer_for_large_spur_gear",
+   "name": "Afstandhouder",
+   "cat": "pink"
+  },
+  {
+   "match": "geared_arm",
+   "name": "Stang met tandwiel",
+   "cat": "purple"
+  },
+  {
+   "match": "non_geared_link",
+   "name": "Stang zonder tandwiel",
+   "cat": "purple"
+  },
+  {
+   "match": "finger_link_v3",
+   "name": "Stang voor de vingerverbinding",
+   "cat": "purple"
+  },
+  {
+   "match": "ridgid_rotational_geared_arm_v2",
+   "name": "Rotatiearm lang",
+   "cat": "pink"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m4_x_20",
+   "name": "M3 x 4 x 18-pasbout",
+   "cat": "metal"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m4_x_25",
+   "name": "M3 x 4 x 20-pasbout",
+   "cat": "metal"
+  },
+  {
+   "match": "hex_nut",
+   "name": "M3-borgmoer",
+   "cat": "metal"
+  },
+  {
+   "match": "finger_v1_dovetail_connector",
+   "name": "Vingertop-zwaluwstaartverbinding",
+   "cat": "orange"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m5_x_8",
+   "name": "M5 x 8-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "socket_head_cap_screw_iso_iso_4762_m5_x_12",
+   "name": "M5 x 10-inbusbout",
+   "cat": "metal"
+  },
+  {
+   "match": "finger_extension_v3",
+   "name": "Vingertop",
+   "cat": "orange"
+  },
+  {
+   "match": "finger_sensor_board",
+   "name": "Sensorprint (vingertopsensor)",
+   "cat": "pcb"
+  },
+  {
+   "match": "sensor_sleeve_v4_tpu_cover",
+   "name": "TPU-kapje",
+   "cat": "tpu"
+  },
+  {
+   "match": "sensor_sleeve_v4",
+   "name": "Sensorbehuizing v4",
+   "cat": "maroon"
+  }
+ ],
+ "steps": [
+  {
+   "fiche": 1,
+   "title": "Halberd-connectieplaat",
+   "text": "Neem de Halberd-connectieplaat. De schroefdraadinzetstukken zitten al in de plaat. Kies rechts onderaan of je de grijper met 2 vingers (180° uit elkaar) of 3 vingers (120° uit elkaar) bouwt.",
+   "add": [
+    "bayonet_screw_connector_with_set_screw_gripper_connection-1",
+    "ruthex_rx_m3_5_7_stp-1",
+    "ruthex_rx_m3_5_7_stp-2",
+    "ruthex_rx_m3_5_7_stp-3",
+    "ruthex_rx_m3_5_7_stp-4",
+    "ruthex_rx_m3_5_7_stp-5",
+    "ruthex_rx_m3_5_7_stp-6",
+    "ruthex_rx_m3_5_7_stp-7",
+    "ruthex_rx_m3_5_7_stp-8",
+    "ruthex_rx_m3_5_7_stp-9",
+    "ruthex_rx_m3_5_7_stp-10",
+    "ruthex_rx_m3_5_7_stp-11",
+    "ruthex_rx_m3_5_7_stp-12",
+    "ruthex_rx_m3_5_7_stp-13",
+    "ruthex_rx_m3_5_7_stp-14",
+    "ruthex_rx_m3_5_7_stp-15",
+    "ruthex_rx_m3_5_7_stp-16",
+    "ruthex_rx_m3_5_7_stp-17",
+    "ruthex_rx_m3_5_7_stp-18",
+    "ruthex_rx_m3_5_7_stp-19",
+    "ruthex_rx_m3_5_7_stp-20",
+    "ruthex_rx_m3_5_7_stp-21",
+    "ruthex_rx_m3_5_7_stp-22",
+    "ruthex_rx_m3_5_7_stp-23",
+    "ruthex_rx_m3_5_7_stp-24"
+   ]
+  },
+  {
+   "fiche": 1,
+   "title": "Vingerbasis",
+   "text": "Plaats de vingerbasis op de connectieplaat en zet ze vast met 4 M3 x 6-inbusbouten.",
+   "add": [
+    "base_v5-2",
+    "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-5",
+    "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-6",
+    "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-7",
+    "socket_head_cap_screw_iso_iso_4762_m3_x_6_6c-8",
+    "m2_5_threaded_insert_step-3",
+    "m2_5_threaded_insert_step-4"
+   ]
+  },
+  {
+   "fiche": 1,
+   "title": "Servo",
+   "text": "Schuif de servo in de vingerbasis en zet hem vast met 2 M2 x 6-inbusbouten.",
+   "add": [
+    "servo-2",
+    "socket_head_cap_screw_iso_iso_4762_m2_x_6_6c-1",
+    "socket_head_cap_screw_iso_iso_4762_m2_x_6_6c-4"
+   ]
+  },
+  {
+   "fiche": 1,
+   "title": "Tandwiel op de servo",
+   "text": "Zet het tandwiel (d10) op de as van de servo en zet het vast met een M2,5 x 6-inbusbout.",
+   "add": [
+    "spur_gear_iso_iso_spur_gear_1m_10t_20pa_5fw_s10a75h50l4_0n-2",
+    "socket_head_cap_screw_iso_iso_4762_m2_5_x_5_5c-1"
+   ]
+  },
+  {
+   "fiche": 2,
+   "title": "Stang met tandwiel",
+   "text": "Monteer de stang met tandwiel op de vingerbasis met een pasbout en een borgmoer. Zorg dat de tanden in het tandwiel van de servo grijpen. Draai de borgmoer niet te vast: de stang moet vrij kunnen draaien.",
+   "add": [
+    "geared_arm_iso_spur_gear_1m_16t_20pa_3fw_s16a75h50l3_0n-1",
+    "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-2",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-3"
+   ]
+  },
+  {
+   "fiche": 2,
+   "title": "Stang zonder tandwiel",
+   "text": "Monteer de stang zonder tandwiel op de vingerbasis met een pasbout en een borgmoer.",
+   "add": [
+    "non_geared_link-1",
+    "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-4",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-4"
+   ]
+  },
+  {
+   "fiche": 2,
+   "title": "Stang voor de vingerverbinding",
+   "text": "Verbind beide stangen met de stang voor de vingerverbinding. Gebruik 2 pasbouten en 2 borgmoeren. Zo ontstaat het parallellogram.",
+   "add": [
+    "finger_link_v3-1",
+    "ruthex_rx_m5x9_5_step-2",
+    "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-3",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-2",
+    "socket_head_cap_screw_iso_iso_4762_m4_x_20_20c-1",
+    "hex_nut_style_1_gradeab_iso_iso_4032_m4_w_n-1"
+   ]
+  },
+  {
+   "fiche": 3,
+   "title": "Zwaluwstaartverbinding",
+   "text": "Zet de zwaluwstaartverbinding vast op de stang voor de vingerverbinding met een M5 x 8-inbusbout.",
+   "add": [
+    "finger_v1_dovetail_connector-1",
+    "socket_head_cap_screw_iso_iso_4762_m5_x_8_8c-1"
+   ]
+  },
+  {
+   "fiche": 3,
+   "title": "Vingertop",
+   "text": "Schuif de vingertop op de zwaluwstaartverbinding.",
+   "add": [
+    "finger_extension_v3-1"
+   ]
+  },
+  {
+   "fiche": 3,
+   "title": "Sensorprint en sensorbehuizing (optioneel)",
+   "text": "Leg de sensorprint met de druksensor in de sensorbehuizing v4 (PLA) en plaats de behuizing op de vingertop.",
+   "add": [
+    "finger_sensor_board_step-1",
+    "sensor_sleeve_v4-1"
+   ]
+  },
+  {
+   "fiche": 3,
+   "title": "TPU-kapje (optioneel)",
+   "text": "Klik het flexibele TPU-kapje op de sensorbehuizing, over de druksensor.",
+   "add": [
+    "sensor_sleeve_v4_tpu_cover-1"
+   ]
+  },
+  {
+   "fiche": "1-3",
+   "title": "Overige vingers",
+   "others": true,
+   "text": {
+    "2": "Bouw de tweede vinger op dezelfde manier (stappen 2 tot 11), 180° gedraaid aan de overkant van de connectieplaat.",
+    "3": "Bouw de tweede en derde vinger op dezelfde manier (stappen 2 tot 11), telkens 120° verder gedraaid op de connectieplaat."
+   },
+   "add": []
+  }
+ ]
+}

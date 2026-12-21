@@ -1000,7 +1000,7 @@ theme_selection:
 
 donate:
   title: Spenden Sie
-  info1: Dwengo wird offiziell als Wohltätigkeitsorganisation anerkannt. Mit einer Spende von mindestens 30 € erhalten Sie eine Steuerzertifikat von uns. Auf der Grundlage dieses Zertifikats erhalten Sie eine Steuersenkung von 45% des gezahlten Betrags.
+  info1: Dwengo wird offiziell als Wohltätigkeitsorganisation anerkannt. Mit einer Spende von mindestens 40 € erhalten Sie eine Steuerzertifikat von uns. Auf der Grundlage dieses Zertifikats erhalten Sie eine Steuersenkung von 30% des gezahlten Betrags.
   info2: "Sie können einen Betrag Ihrer Wahl in die Kontonummer überweisen:"
   account_nr: "BE74 0015 8122 6807"
   info3: "Geben Sie in der Ankündigung die folgenden Informationen an:"
@@ -1033,7 +1033,7 @@ shop:
       items:
         - "Die Dwenguino -Mikrocontroller -Plattform."
         - "Das soziale Roboter -Expansionsausschuss."
-        - "Een usb-a naar mini-usb kabel."
+        - "Ein USB-A-zu-Mini-USB-Kabel."
         - "Vier Servomotoren (2 x 180 Grad und 2 x kontinuierlich)."
         - "Zwei Entfernungssensoren."
         - "Ein Klangsensor."
@@ -1152,6 +1152,15 @@ bot:
   loading: "Laden..."
   thinking: "Nachdenken..."
   info: "Dieser Chatbot gibt Ihnen die Möglichkeit, Fragen zu den Bildungsressourcen auf der Dwengo-Website zu stellen. Der Chatbot ist experimentell und kann Fehler enthalten."
+  role_label: "Ich bin"
+  student: "Schüler/in"
+  teacher: "Lehrkraft"
+  sources: "Quellen"
+  error_unreachable: "Der Chatbot ist gerade nicht erreichbar. Versuchen Sie es später erneut."
+  error_rate: "Sie stellen zu viele Fragen hintereinander. Warten Sie kurz und versuchen Sie es erneut."
+  error_interrupted: "Die Verbindung wurde unterbrochen. Bitte versuchen Sie es erneut."
+  feedback_good: "Gute Antwort"
+  feedback_bad: "Keine gute Antwort"
 
 # Translations for the menu items
 about: Über uns

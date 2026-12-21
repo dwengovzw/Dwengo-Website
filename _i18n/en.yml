@@ -1008,7 +1008,7 @@ theme_selection:
 
 donate:
   title: Donate!
-  info1: Dwengo is officially recognized as a charity. With a donation of at least €30 you will receive a tax certificate from us. Based on that certificate, you can get a tax reduction of 45% of the deposited amount.
+  info1: Dwengo is officially recognized as a charity. With a donation of at least €40 you will receive a tax certificate from us. Based on that certificate, you can get a tax reduction of 30% of the deposited amount.
   info2: "You can transfer an amount of your choice to the account number:"
   account_nr: "BE74 0015 8122 6807"
   info3: "Include the following information in the notice:"
@@ -1160,6 +1160,15 @@ bot:
   loading: "Loading..."
   thinking: "Thinking..."
   info: "This chatbot allows you to ask questions about the educational materials available on the Dwengo website. The chatbot is experimental and may make mistakes."
+  role_label: "I am a"
+  student: "Student"
+  teacher: "Teacher"
+  sources: "Sources"
+  error_unreachable: "The chatbot cannot be reached right now. Please try again later."
+  error_rate: "You are asking too many questions in a row. Wait a moment and try again."
+  error_interrupted: "The connection was interrupted. Please try again."
+  feedback_good: "Good answer"
+  feedback_bad: "Not a good answer"
 
 # Translations for the menu items
 about: About
