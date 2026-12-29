@@ -19,4 +19,4 @@ Het onderzoek werd gepubliceerd op WiPSCE 2026, een internationale wetenschappel
 
 Op onze website vind je ook extra uitleg en uitgewerkte voorbeelden. Neem hiervoor zeker een kijkje naar het lesthema [Computationeel Denken](https://www.dwengo.org/computational_thinking/).
 
-![Poster CTI framework](/images/news/poster_cti.png)
+![Poster CTI framework](/images/news/poster_cti_nl.png)
